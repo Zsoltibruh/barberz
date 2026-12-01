@@ -11,9 +11,9 @@ class ServiceForm extends Form
 
     public string $name = '';
 
-    public int $durationMinutes = 0;
+    public int $minimumDuration = 0;
 
-    public int $price = 0;
+    public int $minimumPrice = 0;
 
     public string $currency = 'HUF'; // Placeholder currency!
 
@@ -21,8 +21,8 @@ class ServiceForm extends Form
     {
         $this->service = $service;
         $this->name = $service->name;
-        $this->durationMinutes = $service->duration_minutes;
-        $this->price = $service->price;
+        $this->minimumDuration = $service->minimum_duration;
+        $this->minimumPrice = $service->minimum_price;
         $this->currency = $service->currency;
     }
 
@@ -33,8 +33,9 @@ class ServiceForm extends Form
     {
         return [
             'name' => ['required'],
-            'durationMinutes' => ['required', 'numeric', 'between:5,300', 'multiple_of:5'],
-            'price' => ['required', 'numeric', 'multiple_of:10', 'min:2000', 'min_digits:4'], // TODO: Barbershop based minimum price validation (current value is a placeholder)
+            'minimumDuration' => ['required', 'numeric', 'between:5,300', 'multiple_of:5'],
+            'minimumPrice' => ['required', 'numeric', 'multiple_of:10', 'min:2000', 'min_digits:4'],
+            // TODO: Barbershop based minimum minimum_price validation (current value is a placeholder)
             'currency' => ['required'],
         ];
     }
@@ -44,8 +45,8 @@ class ServiceForm extends Form
         $this->validate();
         Service::create([
             'name' => $this->name,
-            'duration_minutes' => $this->durationMinutes,
-            'price' => $this->price,
+            'minimum_duration' => $this->minimumDuration,
+            'minimum_price' => $this->minimumPrice,
             'currency' => $this->currency,
         ]);
     }
@@ -55,8 +56,8 @@ class ServiceForm extends Form
         $this->validate();
         $this->service->update([
             'name' => $this->name,
-            'duration_minutes' => $this->durationMinutes,
-            'price' => $this->price,
+            'minimum_duration' => $this->minimumDuration,
+            'minimum_price' => $this->minimumPrice,
             'currency' => $this->currency,
         ]);
     }

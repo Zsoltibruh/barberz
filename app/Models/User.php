@@ -113,6 +113,7 @@ class User extends Authenticatable implements MustVerifyEmail
      */
     public function barberServices(): BelongsToMany
     {
-        return $this->belongsToMany(Service::class, 'barber_service', 'barber_id', 'service_id');
+        return $this->belongsToMany(Service::class, 'barber_service', 'barber_id', 'service_id')
+            ->withPivot(['duration', 'price']);
     }
 }

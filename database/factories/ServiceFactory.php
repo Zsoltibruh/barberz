@@ -19,8 +19,8 @@ class ServiceFactory extends Factory
     {
         return [
             'name' => fake()->unique()->word(),
-            'duration_minutes' => fake()->numberBetween(15, 120),
-            'price' => fake()->numberBetween(2000, 5000),
+            'minimum_duration' => fake()->numberBetween(3, 24) * 5,
+            'minimum_price' => fake()->numberBetween(4, 8) * 500,
             'currency' => 'HUF',
         ];
     }

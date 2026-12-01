@@ -6,8 +6,8 @@
     <x-offering-table :rows="$service->barbers->map(
         fn($barber) => [
             'name' => $barber->name,
-            'duration' => $service->duration_minutes,
-            'price' => $service->price,
+            'duration' => $service->minimum_duration,
+            'price' => $service->minimum_price,
             'currency' => $service->currency,
         ],
     )" />

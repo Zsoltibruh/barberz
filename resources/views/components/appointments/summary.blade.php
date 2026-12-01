@@ -8,7 +8,7 @@
             {{ $appointment->otherName(auth()->user())->name }}
         </flux:card.heading>
         <flux:card.subheading>
-            {{ $appointment->service->name }} - {{ $appointment->service->price }} Ft
+            {{ $appointment->service->name }} - {{ $appointment->service->minimum_price }} Ft
         </flux:card.subheading>
         <flux:card.subheading>
             {{ $appointment->status->label() }}

@@ -34,10 +34,10 @@ new class extends Component {
         {{ __($this->service->name) }}
     </flux:table.cell>
     <flux:table.cell>
-        {{ $this->service->duration_minutes }} m
+        {{ $this->service->minimum_duration }}
     </flux:table.cell>
     <flux:table.cell variant="strong">
-        {{ $this->service->price }}
+        {{ $this->service->minimum_price }}
     </flux:table.cell>
     <flux:table.cell>
         {{ $this->service->currency }}

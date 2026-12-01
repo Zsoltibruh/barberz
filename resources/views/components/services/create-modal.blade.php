@@ -4,9 +4,9 @@
 
         <flux:input wire:model="form.name" type="input" :label="__('Name')" />
 
-        <flux:input wire:model="form.durationMinutes" type="number" :label="__('Duration (minutes)')" />
+        <flux:input wire:model="form.minimumDuration" type="number" :label="__('Duration (minutes)')" />
 
-        <flux:input wire:model="form.price" type="number" :label="__('Price')" />
+        <flux:input wire:model="form.minimumPrice" type="number" :label="__('Price')" />
         <flux:input wire:model="form.currency" disabled variant="filled" :label="__('Currency')" />
 
         <x-modals.footer>

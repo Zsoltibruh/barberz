@@ -42,7 +42,7 @@ new class extends Component {
     <flux:table>
         <flux:table.columns>
             <flux:table.column> {{ __('Name') }} </flux:table.column>
-            <flux:table.column> {{ __('Duration') }} </flux:table.column>
+            <flux:table.column> {{ __('Duration (minutes)') }} </flux:table.column>
             <flux:table.column> {{ __('Price') }} </flux:table.column>
             <flux:table.column> {{ __('Currency') }} </flux:table.column>
             <flux:table.column> {{ __('Actions') }} </flux:table.column>
